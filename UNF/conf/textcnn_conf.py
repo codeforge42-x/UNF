@@ -8,8 +8,9 @@ iterator: 提供迭代的配置，包括每个batch大小，device是cpu还是gp
 #data_loader相关
 data_loader_conf = {
     "dataset":{
-        "path": "test/test_data/aclImdb",
+        "path": "test/test_data/sex",
         "train": "train",
+        "validation": "val",
         "test": "test",
         "format": "json"
     },
@@ -39,7 +40,6 @@ model_conf = [
             "input_dim": 100,
             "filter_num": 100,
             "filter_size": [1,2,3,4],
-            "dropout": 0.1,
             "pretrained": False,
         }
     }
@@ -56,14 +56,14 @@ decoder_conf = {
 
 #learner相关的
 learner_conf = {
-    "num_epochs": 20,
+    "num_epochs": 10,
     "optimizer": "Adam",
     "optimizer_parmas": {
         "lr": 1e-4
     },
-    "device": "cuda:1",
+    "device": "cuda:2",
     "loss": "CrossEntropyLoss",
-    "serialization_dir": "imdb_textcnn",
-    "label_tag": "pos"
+    "serialization_dir": "sex_textcnn",
+    "label_tag": "1"
 }
 
